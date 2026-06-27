@@ -1,0 +1,145 @@
+[gd_scene format=3 uid="uid://bqr0vtrov7xbo"]
+
+[ext_resource type="Script" uid="uid://ceccfsk3og7v3" path="res://scenes/card_trail_vfx/procedural_card_trail_vfx.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://lxi0kyihimln" path="res://scripts/procedural_card_trail.gd" id="3_trail"]
+[ext_resource type="Texture2D" uid="uid://b3ja2nlsxfv68" path="res://assets/big.png" id="4_big"]
+[ext_resource type="Curve" uid="uid://jckdba35gyp4" path="res://scripts/new_curve.tres" id="5_curve"]
+[ext_resource type="Texture2D" uid="uid://djad4xgajakpy" path="res://assets/small.png" id="6_small"]
+[ext_resource type="StyleBox" path="res://themes/card_body_style.tres" id="7_body"]
+
+[sub_resource type="Gradient" id="Gradient_shadow"]
+offsets = PackedFloat32Array(0, 0.3, 0.7, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.09803922, 0.07450981, 0.10980392, 0.11764706, 0.39215687, 0.1882353, 0.047058824, 0.1882353, 0.54901963, 0.19607843, 0.043137256, 0)
+
+[sub_resource type="Gradient" id="Gradient_outer"]
+offsets = PackedFloat32Array(0, 0.2, 0.7, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.8862745, 0.35686275, 0.11372549, 0.23529412, 1, 0.627451, 0.1882353, 0.8235294, 1, 0.6313726, 0.24313726, 0)
+
+[sub_resource type="Gradient" id="Gradient_inner"]
+offsets = PackedFloat32Array(0, 0.25, 0.65, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 0.89411765, 0.65882355, 0.2901961, 1, 0.99215686, 0.9019608, 0.9607843, 1, 0.8117647, 0.3019608, 0)
+
+[sub_resource type="Gradient" id="Gradient_small_spark"]
+colors = PackedColorArray(1, 0.9764706, 0.8627451, 1, 1, 1, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_big_spark"]
+offsets = PackedFloat32Array(0, 0.5, 0.8, 1)
+colors = PackedColorArray(1, 0.34117648, 0.20784314, 1, 0.98039216, 0.4509804, 0.11764706, 0.44705883, 0.7607843, 0.14117648, 0.02745098, 0.48235294, 1, 1, 1, 0)
+
+[node name="ProceduralCardTrailVfx" type="Node2D" unique_id=526576959]
+script = ExtResource("1_main")
+
+[node name="CardSoul" type="Node2D" parent="." unique_id=1438963906]
+visible = false
+
+[node name="Glow" type="ColorRect" parent="CardSoul" unique_id=1899919387]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -48.0
+offset_right = 32.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.4, 0.08, 0.78)
+
+[node name="Body" type="Panel" parent="CardSoul" unique_id=1066278387]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("7_body")
+
+[node name="Trails" type="Node2D" parent="." unique_id=716604923]
+
+[node name="ShadowTrail" type="Line2D" parent="Trails" unique_id=738862087]
+modulate = Color(1, 1, 1, 0.8)
+width = 96.0
+width_curve = ExtResource("5_curve")
+default_color = Color(0.22745098, 0.12156863, 0.0627451, 0.4)
+gradient = SubResource("Gradient_shadow")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("3_trail")
+
+[node name="OuterTrail" type="Line2D" parent="Trails" unique_id=657069686]
+width = 64.0
+width_curve = ExtResource("5_curve")
+default_color = Color(1, 0.5882353, 0.18039216, 0.72156864)
+gradient = SubResource("Gradient_outer")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("3_trail")
+
+[node name="InnerTrail" type="Line2D" parent="Trails" unique_id=2066068196]
+width = 32.0
+width_curve = ExtResource("5_curve")
+default_color = Color(1, 0.9411765, 0.8235294, 0.92156863)
+gradient = SubResource("Gradient_inner")
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+script = ExtResource("3_trail")
+
+[node name="Particles" type="Node2D" parent="." unique_id=66904226]
+
+[node name="SmallSparks" type="CPUParticles2D" parent="Particles" unique_id=267257732]
+amount = 72
+texture = ExtResource("6_small")
+lifetime = 0.4
+explosiveness = 0.3
+randomness = 1.0
+lifetime_randomness = 1.0
+fract_delta = false
+emission_shape = 3
+emission_rect_extents = Vector2(20, 20)
+particle_flag_align_y = true
+direction = Vector2(0, -4)
+gravity = Vector2(0, 1960)
+initial_velocity_max = 420.0
+angular_velocity_min = -60.0
+angular_velocity_max = 60.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.1
+scale_amount_max = 0.2
+color_ramp = SubResource("Gradient_small_spark")
+
+[node name="BigSparks" type="CPUParticles2D" parent="Particles" unique_id=1408534253]
+amount = 54
+texture = ExtResource("4_big")
+lifetime = 1.2
+randomness = 0.5
+lifetime_randomness = 0.9
+fract_delta = false
+emission_shape = 3
+emission_rect_extents = Vector2(24, 24)
+particle_flag_align_y = true
+direction = Vector2(2, -5)
+gravity = Vector2(0, 0)
+initial_velocity_min = 18.0
+initial_velocity_max = 42.0
+angular_velocity_min = -40.0
+angular_velocity_max = 40.0
+damping_min = 1.0
+damping_max = 5.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 0.2
+scale_amount_max = 0.6
+color_ramp = SubResource("Gradient_big_spark")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://w1hvgiitrghh"]
+
+[ext_resource type="Script" uid="uid://dbnurmrv31pcv" path="res://scenes/card_fly_vfx/procedural_card_fly_vfx.gd" id="1_fly"]
+
+[node name="ProceduralCardFlyVfx" type="Node2D" unique_id=1641827667]
+script = ExtResource("1_fly")
